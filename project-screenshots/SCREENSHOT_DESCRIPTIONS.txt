@@ -1,0 +1,96 @@
+================================================================================
+CRIMTRACK - SCREENSHOT EXPLANATIONS FOR PROJECT REPORT
+================================================================================
+These descriptions explain what each screenshot in this folder represents and
+which key features or test cases they validate.
+
+--------------------------------------------------------------------------------
+01_login_page.png
+--------------------------------------------------------------------------------
+Description: The initial secure law enforcement portal login screen.
+Relevance  : Shows the starting point of the application where users must
+             authenticate before accessing any case data.
+
+--------------------------------------------------------------------------------
+02_login_error.png
+--------------------------------------------------------------------------------
+Description: The login screen displaying an "Invalid credentials" error message.
+Relevance  : Validates the authentication module's error handling for incorrect
+             or unauthorized access attempts (System Testing: TC-AUTH-03).
+
+--------------------------------------------------------------------------------
+03_officer_dashboard.png
+--------------------------------------------------------------------------------
+Description: The Investigator Dashboard displayed after a successful login.
+Relevance  : Shows high-level case statistics (Open, Solved, High Priority)
+             and provides quick navigation to active cases (TC-AUTH-01).
+
+--------------------------------------------------------------------------------
+04_case_list.png
+--------------------------------------------------------------------------------
+Description: The main Case Management module showing the list of investigations.
+Relevance  : Demonstrates the UI for browsing cases, including critical metadata
+             like status, priority, and date, along with filtering controls.
+
+--------------------------------------------------------------------------------
+05_new_case_form.png
+--------------------------------------------------------------------------------
+Description: The data entry form for filing a new criminal investigation.
+Relevance  : Proves the capability to capture essential case details such as
+             title, type (e.g., Robbery, Cybercrime), and incident date
+             (TC-CASE-01).
+
+--------------------------------------------------------------------------------
+06_case_detail.png
+--------------------------------------------------------------------------------
+Description: The detailed view of a specific case ("Downtown Bank Heist").
+Relevance  : Shows the comprehensive tabbed interface used by officers to manage
+             all aspects (Evidence, Suspects, Witnesses) of a single case.
+
+--------------------------------------------------------------------------------
+07_evidence_tab.png
+--------------------------------------------------------------------------------
+Description: The Evidence Management tab within a case.
+Relevance  : Displays logged evidence items (weapons, documents), their tags,
+             and provides functional points for viewing the chain of custody
+             and triggering AI analysis.
+
+--------------------------------------------------------------------------------
+08_witness_tab.png
+--------------------------------------------------------------------------------
+Description: The Witness Management tab showing recorded statements.
+Relevance  : Highlights how investigator notes and witness statements are
+             stored, and where AI consistency scoring is generated.
+
+--------------------------------------------------------------------------------
+09_suspect_kanban.png
+--------------------------------------------------------------------------------
+Description: The Suspect Management module using a Kanban board layout.
+Relevance  : A key feature demonstrating how individuals are tracked through
+             investigative stages (Person of Interest -> Primary -> Arrested)
+             with calculated risk scores.
+
+--------------------------------------------------------------------------------
+10_investigation_board.png
+--------------------------------------------------------------------------------
+Description: The interactive Investigation Board (Cork Board) with SVG nodes.
+Relevance  : This is the core analytical tool of CrimTrack. It shows how
+             evidence, suspects, and witnesses are visually connected to map
+             out the relationships in a complex case.
+
+--------------------------------------------------------------------------------
+11_audit_log.png
+--------------------------------------------------------------------------------
+Description: The system's Audit Log showing a history of user actions.
+Relevance  : Proves the system meets security and accountability requirements by
+             logging every action (CASE_CREATED, EVIDENCE_UPLOADED) with a
+             timestamp and user ID.
+
+--------------------------------------------------------------------------------
+12_heatmap.png
+--------------------------------------------------------------------------------
+Description: The Geospatial Heatmap integration using Leaflet.js.
+Relevance  : Displays the data visualization capabilities of the system, mapping
+             case locations to help identify crime patterns and geographic
+             hotspots.
+================================================================================

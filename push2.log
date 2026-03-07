@@ -1,0 +1,20 @@
+﻿git : error: RPC failed; HTTP 408 
+curl 22 The requested URL returned 
+error: 408
+At line:1 char:1
++ git push origin main --force 2>&1 
+| Out-File -FilePath push2.log -Enc 
+...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpe 
+   cified: (error: RPC fail...rned   
+  error: 408:String) [], RemoteExc   
+ eption
+    + FullyQualifiedErrorId : Native 
+   CommandError
+ 
+send-pack: unexpected disconnect 
+while reading sideband packet
+fatal: the remote end hung up 
+unexpectedly
+Everything up-to-date

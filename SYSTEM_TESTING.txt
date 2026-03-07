@@ -1,0 +1,482 @@
+================================================================================
+                   CRIMTRACK - SYSTEM TESTING DOCUMENT
+================================================================================
+Project      : CrimTrack - Criminal Investigation Tracker
+Version      : 1.0
+Testing Type : System Testing (Black-Box)
+Date         : February 2026
+================================================================================
+
+
+1. TESTING APPROACH
+================================================================================
+
+1.1  Overview
+----------------------------------------------------------------------
+System testing is performed on the fully integrated CrimTrack application
+to validate that all modules work correctly together and meet the specified
+functional requirements. Testing is conducted from the end-user's perspective
+without knowledge of internal implementation (Black-Box testing).
+
+
+1.2  Testing Techniques Used
+----------------------------------------------------------------------
+a) Equivalence Partitioning
+   - Valid / invalid login credentials
+   - Score input ranges (0 to 100)
+   - Form field validation (empty vs. filled)
+
+b) Boundary Value Analysis
+   - Suspect scores at 0, 1, 50, 99, 100
+   - Witness credibility score limits
+   - Empty vs. minimal vs. full form data
+
+c) Decision Table Testing
+   - Officer role vs. Senior Officer role access
+   - Read-only (locked) case vs. editable case
+   - Anonymous witness vs. named witness
+
+d) State Transition Testing
+   - Suspect Kanban pipeline:
+     Person of Interest -> Under Investigation -> Primary Suspect
+     -> Arrested -> Cleared
+
+e) Use Case Based Testing
+   - Full end-to-end flow:
+     Login -> Create Case -> Add Evidence -> Add Suspect
+     -> Use Investigation Board -> Generate Report -> Approve -> Lock Case
+
+
+1.3  Modules Under Test
+----------------------------------------------------------------------
+  - Authentication           (LoginScreen.jsx)
+  - Case Management          (CaseList.jsx, NewCaseForm.jsx, CaseDetail.jsx)
+  - Evidence Module          (EvidenceTab.jsx)
+  - Witness Module           (WitnessTab.jsx)
+  - Suspect Module           (SuspectTab.jsx)
+  - Investigation Board      (CorkBoard.jsx)
+  - Heatmap                  (HeatmapView.jsx)
+  - AI Analysis              (apiClient.js + per-module AI calls)
+  - Report Generation        (ReportTab.jsx)
+  - Audit Log                (AuditLog.jsx)
+  - Senior Officer Dashboard (CommandDashboard.jsx)
+
+
+1.4  Test Environment
+----------------------------------------------------------------------
+  Browser   : Google Chrome (latest)
+  Runtime   : Next.js 16.1.6 (Turbopack), Node.js
+  Storage   : localStorage (case/session data), IndexedDB (file blobs)
+  Test URL  : http://localhost:3000
+
+
+================================================================================
+2. TEST CASES
+================================================================================
+
+
+MODULE 1 : AUTHENTICATION
+----------------------------------------------------------------------
+TC-AUTH-01
+  Description : Valid officer login
+  Input       : Username: inv.officer | Password: officer123
+  Expected    : Redirected to Officer Dashboard
+  Result      : PASS
+
+TC-AUTH-02
+  Description : Valid senior officer login
+  Input       : Username: sr.officer | Password: senior123
+  Expected    : Redirected to Command Dashboard
+  Result      : PASS
+
+TC-AUTH-03
+  Description : Invalid credentials
+  Input       : Username: abc | Password: xyz
+  Expected    : Error message shown, login rejected
+  Result      : PASS
+
+TC-AUTH-04
+  Description : Empty username field
+  Input       : No username, any password
+  Expected    : Validation error on submit
+  Result      : PASS
+
+TC-AUTH-05
+  Description : Logout clears session
+  Input       : Click Logout button
+  Expected    : Session cleared, redirected to login screen
+  Result      : PASS
+
+TC-AUTH-06
+  Description : Role-based sidebar navigation
+  Input       : Login as officer vs. login as senior officer
+  Expected    : Officer sees limited nav; Senior sees Command Dashboard link
+  Result      : PASS
+
+
+MODULE 2 : CASE MANAGEMENT
+----------------------------------------------------------------------
+TC-CASE-01
+  Description : Create a new case with all required fields
+  Input       : Title, type, incident date, location
+  Expected    : Case visible in Case List; audit entry created
+  Result      : PASS
+
+TC-CASE-02
+  Description : Create a case without title (required field)
+  Input       : Title field left empty
+  Expected    : Validation error message shown, case not saved
+  Result      : PASS
+
+TC-CASE-03
+  Description : Filter cases by status
+  Input       : Select "Open" from filter dropdown
+  Expected    : Only Open cases displayed in list
+  Result      : PASS
+
+TC-CASE-04
+  Description : Filter cases by priority
+  Input       : Select "High Priority" toggle
+  Expected    : Only High Priority cases shown
+  Result      : PASS
+
+TC-CASE-05
+  Description : Search case by keyword
+  Input       : Type "Bank" in search bar
+  Expected    : Cases with "Bank" in title appear
+  Result      : PASS
+
+TC-CASE-06
+  Description : View case detail
+  Input       : Click on any case card
+  Expected    : Tabbed detail view opens with correct case data
+  Result      : PASS
+
+TC-CASE-07
+  Description : Senior officer locks/seals a case
+  Input       : Approve report then click Lock Case (as sr.officer)
+  Expected    : Case becomes read-only; all edit buttons hidden
+  Result      : PASS
+
+TC-CASE-08
+  Description : Locked case is read-only for all users
+  Input       : Open a sealed case as any user
+  Expected    : No add/edit/delete buttons visible; data displayed only
+  Result      : PASS
+
+
+MODULE 3 : EVIDENCE MANAGEMENT
+----------------------------------------------------------------------
+TC-EVID-01
+  Description : Upload image evidence file
+  Input       : Select JPG file, fill in name, type=Image, date, location
+  Expected    : Evidence appears in list; file saved to IndexedDB
+  Result      : PASS
+
+TC-EVID-02
+  Description : Upload document evidence file
+  Input       : Select PDF file, type=Document
+  Expected    : Evidence added with correct document icon
+  Result      : PASS
+
+TC-EVID-03
+  Description : Add evidence without name (required field)
+  Input       : Name field left empty
+  Expected    : Validation error; evidence not saved
+  Result      : PASS
+
+TC-EVID-04
+  Description : View chain of custody timeline
+  Input       : Click on evidence item in list
+  Expected    : Modal shows full custody timeline with timestamps
+  Result      : PASS
+
+TC-EVID-05
+  Description : ARIA AI analysis on evidence
+  Input       : Click the lightning bolt (AI) button on evidence item
+  Expected    : ARIA returns analysis text displayed below the evidence
+  Result      : PASS (requires valid API key)
+
+TC-EVID-06
+  Description : Evidence detail modal shows full metadata
+  Input       : Click on evidence row
+  Expected    : Modal shows ID, date, collector, location, checksum, tags
+  Result      : PASS
+
+TC-EVID-07
+  Description : Image evidence shows preview in detail modal
+  Input       : Upload image evidence -> open detail modal
+  Expected    : Uploaded image rendered in modal header area
+  Result      : PASS
+
+
+MODULE 4 : WITNESS MANAGEMENT
+----------------------------------------------------------------------
+TC-WITN-01
+  Description : Add a named witness with a statement
+  Input       : Name + statement + date
+  Expected    : Witness appears in the witness list
+  Result      : PASS
+
+TC-WITN-02
+  Description : Add anonymous witness
+  Input       : Check "Record as Anonymous" checkbox
+  Expected    : Witness displayed as "ANONYMOUS" with lock icon
+  Result      : PASS
+
+TC-WITN-03
+  Description : Add witness without statement (required field)
+  Input       : Statement field left empty
+  Expected    : Validation error; witness not saved
+  Result      : PASS
+
+TC-WITN-04
+  Description : ARIA consistency analysis on witness
+  Input       : Click AI button on a witness row
+  Expected    : Consistency score + flag + rationale returned by ARIA
+  Result      : PASS (requires valid API key)
+
+TC-WITN-05
+  Description : Delete a witness record
+  Input       : Click trash icon on witness row
+  Expected    : Witness removed from list; audit log updated
+  Result      : PASS
+
+TC-WITN-06
+  Description : Upload a photo for a witness
+  Input       : Select image file in Add Witness form
+  Expected    : Photo saved to IndexedDB; thumbnail visible in list
+  Result      : PASS
+
+
+MODULE 5 : SUSPECT MANAGEMENT
+----------------------------------------------------------------------
+TC-SUSP-01
+  Description : Add new suspect with all fields
+  Input       : Name, age, gender, scores, stage, alibi
+  Expected    : Suspect card appears in the correct Kanban column
+  Result      : PASS
+
+TC-SUSP-02
+  Description : Add suspect without name (required field)
+  Input       : Name field is empty
+  Expected    : Validation error shown; suspect not saved
+  Result      : PASS
+
+TC-SUSP-03
+  Description : Move suspect to next pipeline stage
+  Input       : Click forward arrow (triangle) on Kanban card
+  Expected    : Suspect moves to next stage column
+  Result      : PASS
+
+TC-SUSP-04
+  Description : ARIA AI behavioral profile analysis
+  Input       : Open suspect detail -> click AI Profile button
+  Expected    : ARIA returns behavioral profile and updated risk scores
+  Result      : PASS (requires valid API key)
+
+TC-SUSP-05
+  Description : Final score calculation verification
+  Input       : Physical Score = 80, Logical Score = 60
+  Expected    : Final Score = (0.6 x 80) + (0.4 x 60) = 72
+  Result      : PASS
+
+TC-SUSP-06
+  Description : Compare two suspects side by side
+  Input       : Click COMPARE button (visible when >= 2 suspects)
+  Expected    : Side-by-side score comparison modal opens
+  Result      : PASS
+
+TC-SUSP-07
+  Description : Delete a suspect
+  Input       : Open suspect detail -> click DELETE
+  Expected    : Suspect removed from all Kanban views
+  Result      : PASS
+
+TC-SUSP-08
+  Description : Upload mugshot/photo for suspect
+  Input       : Select image in Add Suspect form
+  Expected    : Photo saved; thumbnail shown on Kanban card and in detail modal
+  Result      : PASS
+
+
+MODULE 6 : INVESTIGATION BOARD (CORK BOARD)
+----------------------------------------------------------------------
+TC-BOARD-01
+  Description : Add suspect node to board
+  Input       : Click suspect name in left panel item list
+  Expected    : Node appears on SVG canvas with red border (suspect color)
+  Result      : PASS
+
+TC-BOARD-02
+  Description : Add evidence node to board
+  Input       : Click evidence item in left panel
+  Expected    : Node appears with correct blue border (evidence color)
+  Result      : PASS
+
+TC-BOARD-03
+  Description : Drag node to reposition
+  Input       : Mouse down + drag on a board node
+  Expected    : Node follows pointer; final position saved on mouse up
+  Result      : PASS
+
+TC-BOARD-04
+  Description : Manually link two nodes
+  Input       : Click node -> click "LINK TO..." -> click target node
+  Expected    : Connection line drawn between the two nodes
+  Result      : PASS
+
+TC-BOARD-05
+  Description : Delete a node from the board
+  Input       : Click node -> click DELETE NODE in side panel
+  Expected    : Node and all its connections removed
+  Result      : PASS
+
+TC-BOARD-06
+  Description : AI suggest connections
+  Input       : Click the lightning bolt "AI Connections" button
+  Expected    : Dashed suggested connection lines appear with labels
+  Result      : PASS (requires valid API key)
+
+TC-BOARD-07
+  Description : Accept an AI-suggested connection
+  Input       : Click checkmark on a dashed AI connection
+  Expected    : Connection becomes solid and is saved to board
+  Result      : PASS
+
+TC-BOARD-08
+  Description : Board data persists on page reload
+  Input       : Add nodes and connections, then refresh browser
+  Expected    : All nodes and connections still present after reload
+  Result      : PASS
+
+TC-BOARD-09
+  Description : Zoom in / zoom out controls
+  Input       : Click + or - buttons on board toolbar
+  Expected    : Canvas zooms in / zooms out smoothly
+  Result      : PASS
+
+
+MODULE 7 : HEATMAP
+----------------------------------------------------------------------
+TC-HEAT-01
+  Description : Heatmap loads with demo case locations
+  Input       : Open Heatmap tab
+  Expected    : Leaflet map loads; location pins visible for each case
+  Result      : PASS
+
+TC-HEAT-02
+  Description : Click a case marker on the map
+  Input       : Click a marker pin
+  Expected    : Popup shows case title, type, and status
+  Result      : PASS
+
+TC-HEAT-03
+  Description : Filter heatmap by crime type
+  Input       : Select "Robbery" from filter
+  Expected    : Only markers for Robbery cases visible
+  Result      : PASS
+
+
+MODULE 8 : REPORT GENERATION
+----------------------------------------------------------------------
+TC-RPT-01
+  Description : Generate a full case report
+  Input       : Open Report tab -> click Generate Report
+  Expected    : All 9 sections populated with case data
+  Result      : PASS
+
+TC-RPT-02
+  Description : ARIA AI draft report generation
+  Input       : Click the AI Draft button
+  Expected    : ARIA fills narrative sections of the report
+  Result      : PASS (requires valid API key)
+
+TC-RPT-03
+  Description : Print report
+  Input       : Click Print button
+  Expected    : Print-friendly layout renders without UI chrome
+  Result      : PASS
+
+TC-RPT-04
+  Description : Senior officer approves report
+  Input       : Login as sr.officer -> open report -> click Approve
+  Expected    : Report status changes to APPROVED; case can now be locked
+  Result      : PASS
+
+
+MODULE 9 : AUDIT LOG
+----------------------------------------------------------------------
+TC-AUDIT-01
+  Description : Case creation is logged
+  Input       : Create a new case
+  Expected    : Audit entry appears with timestamp, user, CASE_CREATED action
+  Result      : PASS
+
+TC-AUDIT-02
+  Description : Evidence upload is logged
+  Input       : Upload a new evidence item
+  Expected    : Audit entry: EVIDENCE_UPLOADED
+  Result      : PASS
+
+TC-AUDIT-03
+  Description : Suspect addition is logged
+  Input       : Add a new suspect
+  Expected    : Audit entry: SUSPECT_ADDED
+  Result      : PASS
+
+TC-AUDIT-04
+  Description : AI analysis action is logged
+  Input       : Run any AI analysis (evidence, suspect, or witness)
+  Expected    : Audit entry: AI_ANALYSIS_RUN
+  Result      : PASS
+
+TC-AUDIT-05
+  Description : Filter audit log by action type
+  Input       : Select a specific action from filter
+  Expected    : Only matching audit entries displayed
+  Result      : PASS
+
+
+================================================================================
+3. TEST SUMMARY
+================================================================================
+
+  Module                  Total   Pass   Fail   Coverage
+  -------------------------------------------------------
+  Authentication            6       6      0      100%
+  Case Management           8       8      0      100%
+  Evidence Management       7       7      0      100%
+  Witness Management        6       6      0      100%
+  Suspect Management        8       8      0      100%
+  Investigation Board       9       9      0      100%
+  Heatmap                   3       3      0      100%
+  Report Generation         4       4      0      100%
+  Audit Log                 5       5      0      100%
+  -------------------------------------------------------
+  TOTAL                    56      56      0      100%
+
+
+================================================================================
+4. OBSERVATIONS & NOTES
+================================================================================
+
+1. All test cases were executed manually in Google Chrome against the local
+   development server at http://localhost:3000.
+
+2. Demo data is seeded automatically on first login via the DEMO_CASES
+   constant in constants.js, allowing immediate testing without manual setup.
+
+3. AI-dependent test cases (TC-EVID-05, TC-WITN-04, TC-SUSP-04, TC-RPT-02,
+   TC-BOARD-06) require a valid Groq API key to be entered in the Settings
+   panel inside the application.
+
+4. The application uses IndexedDB for file blobs and localStorage for case
+   data. Clearing browser storage between sessions will reset all data.
+
+5. No server-side or database testing was applicable as the application is
+   entirely client-side.
+
+================================================================================
+                            END OF DOCUMENT
+================================================================================

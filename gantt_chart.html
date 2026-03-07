@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrimTrack - Gantt Chart</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+            padding: 30px;
+            color: #1a1a2e;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 4px;
+            color: #0f3460;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .gantt-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            min-width: 1100px;
+        }
+
+        th {
+            background: #0f3460;
+            color: #fff;
+            padding: 8px 6px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 11px;
+        }
+
+        th.month-header {
+            text-align: center;
+            font-size: 10px;
+            border-left: 1px solid #1a4a7a;
+        }
+
+        td {
+            padding: 5px 6px;
+            border-bottom: 1px solid #e8e8e8;
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background: #f0f4ff;
+        }
+
+        .phase-row {
+            background: #e8f4fd !important;
+            font-weight: 700;
+        }
+
+        .phase-row td {
+            border-bottom: 2px solid #0f3460;
+            color: #0f3460;
+            font-size: 12px;
+            padding: 7px 6px;
+        }
+
+        .task-name {
+            min-width: 230px;
+            max-width: 260px;
+        }
+
+        .assigned {
+            min-width: 130px;
+            color: #444;
+        }
+
+        .progress {
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .dates {
+            min-width: 80px;
+            text-align: center;
+            font-size: 10px;
+            color: #555;
+        }
+
+        .bar-cell {
+            position: relative;
+            height: 22px;
+            min-width: 40px;
+        }
+
+        .bar {
+            position: absolute;
+            top: 3px;
+            height: 16px;
+            border-radius: 3px;
+            min-width: 4px;
+        }
+
+        .bar-bg {
+            background: #dce6f5;
+        }
+
+        .bar-fill {
+            background: linear-gradient(90deg, #3a86ff, #5e60ce);
+            z-index: 1;
+        }
+
+        .phase1 .bar-fill {
+            background: linear-gradient(90deg, #06d6a0, #1b9aaa);
+        }
+
+        .phase2 .bar-fill {
+            background: linear-gradient(90deg, #ff006e, #e63988);
+        }
+
+        .phase3 .bar-fill {
+            background: linear-gradient(90deg, #fb5607, #ff8800);
+        }
+
+        .phase4 .bar-fill {
+            background: linear-gradient(90deg, #8338ec, #b56bff);
+        }
+
+        .phase5 .bar-fill {
+            background: linear-gradient(90deg, #ffbe0b, #f4a100);
+        }
+
+        .phase6 .bar-fill {
+            background: linear-gradient(90deg, #3a86ff, #5e60ce);
+        }
+
+        .progress-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .p100 {
+            background: #06d6a0;
+        }
+
+        .p50 {
+            background: #ffbe0b;
+            color: #333;
+        }
+
+        .p60 {
+            background: #fb5607;
+        }
+
+        .p25 {
+            background: #e63988;
+        }
+
+        .p0 {
+            background: #ccc;
+            color: #666;
+        }
+
+        .legend {
+            display: flex;
+            gap: 18px;
+            margin-top: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            font-size: 11px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .legend-color {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+        }
+
+        .week-cols {
+            text-align: center;
+            font-size: 9px;
+            min-width: 40px;
+            border-left: 1px solid #e0e0e0;
+        }
+
+        .print-note {
+            text-align: center;
+            font-size: 10px;
+            color: #888;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CrimTrack — Project Gantt Chart</h1>
+    <p class="subtitle">Criminal Investigation Tracker | Project Start: November 20, 2025</p>
+
+    <div class="gantt-container">
+        <table>
+            <thead>
+                <tr>
+                    <th class="task-name">Task</th>
+                    <th class="assigned">Assigned To</th>
+                    <th class="progress">Progress</th>
+                    <th class="dates">Start</th>
+                    <th class="dates">End</th>
+                    <th class="month-header" colspan="2">Nov 2025</th>
+                    <th class="month-header" colspan="5">December 2025</th>
+                    <th class="month-header" colspan="4">January 2026</th>
+                    <th class="month-header" colspan="3">February 2026</th>
+                </tr>
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th class="week-cols">W1</th>
+                    <th class="week-cols">W2</th>
+                    <th class="week-cols">W3</th>
+                    <th class="week-cols">W4</th>
+                    <th class="week-cols">W5</th>
+                    <th class="week-cols">W6</th>
+                    <th class="week-cols">W7</th>
+                    <th class="week-cols">W8</th>
+                    <th class="week-cols">W9</th>
+                    <th class="week-cols">W10</th>
+                    <th class="week-cols">W11</th>
+                    <th class="week-cols">W12</th>
+                    <th class="week-cols">W13</th>
+                    <th class="week-cols">W14</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Phase 1: Initial Phase -->
+                <tr class="phase-row">
+                    <td colspan="19">▎ Initial Phase</td>
+                </tr>
+                <tr class="phase1">
+                    <td class="task-name">Define Project Scope</td>
+                    <td class="assigned">All Team Members</td>
+                    <td class="progress"><span class="progress-badge p100">100%</span></td>
+                    <td class="dates">Nov 20</td>
+                    <td class="dates">Nov 27</td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                        <div class="bar bar-fill" style="left:0;width:100%"></div>
+                    </td>
+                    <td class="bar-cell"></td>
+                    <td class="bar-cell" colspan="12"></td>
+                </tr>
+                <tr class="phase1">
+                    <td class="task-name">Form Team & Assign Modules</td>
+                    <td class="assigned">All Team Members</td>
+                    <td class="progress"><span class="progress-badge p100">100%</span></td>
+                    <td class="dates">Nov 27</td>
+                    <td class="dates">Dec 4</td>
+                    <td class="bar-cell"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                        <div class="bar bar-fill" style="left:0;width:100%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="12"></td>
+                </tr>
+                <tr class="phase1">
+                    <td class="task-name">Finalize Problem Statement</td>
+                    <td class="assigned">All Team Members</td>
+                    <td class="progress"><span class="progress-badge p50">50%</span></td>
+                    <td class="dates">Dec 4</td>
+                    <td class="dates">Dec 11</td>
+                    <td class="bar-cell" colspan="2"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                        <div class="bar bar-fill" style="left:0;width:50%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="11"></td>
+                </tr>
+
+                <!-- Phase 2: Requirement Analysis -->
+                <tr class="phase-row">
+                    <td colspan="19">▎ Requirement Analysis</td>
+                </tr>
+                <tr class="phase2">
+                    <td class="task-name">Gather Functional Requirements</td>
+                    <td class="assigned">Jagrat Mogaveera</td>
+                    <td class="progress"><span class="progress-badge p50">50%</span></td>
+                    <td class="dates">Jan 7</td>
+                    <td class="dates">Jan 14</td>
+                    <td class="bar-cell" colspan="7"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                        <div class="bar bar-fill" style="left:0;width:50%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="6"></td>
+                </tr>
+                <tr class="phase2">
+                    <td class="task-name">Gather Non-Functional Requirements</td>
+                    <td class="assigned">Faiz Choudhary</td>
+                    <td class="progress"><span class="progress-badge p50">50%</span></td>
+                    <td class="dates">Jan 9</td>
+                    <td class="dates">Jan 16</td>
+                    <td class="bar-cell" colspan="7"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                        <div class="bar bar-fill" style="left:0;width:50%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="6"></td>
+                </tr>
+                <tr class="phase2">
+                    <td class="task-name">Prepare SRS Draft</td>
+                    <td class="assigned">Leena Talukder</td>
+                    <td class="progress"><span class="progress-badge p0">0%</span></td>
+                    <td class="dates">Jan 16</td>
+                    <td class="dates">Jan 23</td>
+                    <td class="bar-cell" colspan="8"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="5"></td>
+                </tr>
+                <tr class="phase2">
+                    <td class="task-name">Review & Finalize SRS</td>
+                    <td class="assigned">Sai Prasad, Jainam Jain</td>
+                    <td class="progress"><span class="progress-badge p0">0%</span></td>
+                    <td class="dates">Jan 16</td>
+                    <td class="dates">Jan 23</td>
+                    <td class="bar-cell" colspan="8"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="5"></td>
+                </tr>
+
+                <!-- Phase 3: System Design -->
+                <tr class="phase-row">
+                    <td colspan="19">▎ System Design</td>
+                </tr>
+                <tr class="phase3">
+                    <td class="task-name">Design ER Diagram</td>
+                    <td class="assigned">Jagrat Mogaveera</td>
+                    <td class="progress"><span class="progress-badge p50">50%</span></td>
+                    <td class="dates">Dec 5</td>
+                    <td class="dates">Dec 12</td>
+                    <td class="bar-cell" colspan="2"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                        <div class="bar bar-fill" style="left:0;width:50%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="11"></td>
+                </tr>
+                <tr class="phase3">
+                    <td class="task-name">Design DFD Level 0 & 1</td>
+                    <td class="assigned">Leena Talukder</td>
+                    <td class="progress"><span class="progress-badge p60">60%</span></td>
+                    <td class="dates">Dec 13</td>
+                    <td class="dates">Dec 20</td>
+                    <td class="bar-cell" colspan="3"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                        <div class="bar bar-fill" style="left:0;width:60%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="10"></td>
+                </tr>
+                <tr class="phase3">
+                    <td class="task-name">Design Use Case Diagram</td>
+                    <td class="assigned">Sai Prasad</td>
+                    <td class="progress"><span class="progress-badge p50">50%</span></td>
+                    <td class="dates">Dec 18</td>
+                    <td class="dates">Dec 25</td>
+                    <td class="bar-cell" colspan="4"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                        <div class="bar bar-fill" style="left:0;width:50%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="9"></td>
+                </tr>
+                <tr class="phase3">
+                    <td class="task-name">Design Class Diagram</td>
+                    <td class="assigned">Sai Prasad</td>
+                    <td class="progress"><span class="progress-badge p25">25%</span></td>
+                    <td class="dates">Dec 26</td>
+                    <td class="dates">Jan 2</td>
+                    <td class="bar-cell" colspan="5"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                        <div class="bar bar-fill" style="left:0;width:25%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="8"></td>
+                </tr>
+                <tr class="phase3">
+                    <td class="task-name">Design System Architecture</td>
+                    <td class="assigned">Jainam Jain</td>
+                    <td class="progress"><span class="progress-badge p25">25%</span></td>
+                    <td class="dates">Dec 18</td>
+                    <td class="dates">Dec 25</td>
+                    <td class="bar-cell" colspan="4"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                        <div class="bar bar-fill" style="left:0;width:25%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="9"></td>
+                </tr>
+
+                <!-- Phase 4: Module Design -->
+                <tr class="phase-row">
+                    <td colspan="19">▎ Module Design Phase</td>
+                </tr>
+                <tr class="phase4">
+                    <td class="task-name">Design Security Module</td>
+                    <td class="assigned">Faiz Choudhary</td>
+                    <td class="progress"><span class="progress-badge p25">25%</span></td>
+                    <td class="dates">Dec 7</td>
+                    <td class="dates">Dec 14</td>
+                    <td class="bar-cell" colspan="2"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                        <div class="bar bar-fill" style="left:0;width:25%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="11"></td>
+                </tr>
+                <tr class="phase4">
+                    <td class="task-name">Design Criminal Record Module</td>
+                    <td class="assigned">Jagrat Mogaveera</td>
+                    <td class="progress"><span class="progress-badge p25">25%</span></td>
+                    <td class="dates">Dec 14</td>
+                    <td class="dates">Dec 21</td>
+                    <td class="bar-cell" colspan="3"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                        <div class="bar bar-fill" style="left:0;width:25%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="10"></td>
+                </tr>
+                <tr class="phase4">
+                    <td class="task-name">Design Case Management Module</td>
+                    <td class="assigned">Leena Talukder</td>
+                    <td class="progress"><span class="progress-badge p50">50%</span></td>
+                    <td class="dates">Dec 22</td>
+                    <td class="dates">Dec 29</td>
+                    <td class="bar-cell" colspan="4"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                        <div class="bar bar-fill" style="left:0;width:50%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="9"></td>
+                </tr>
+                <tr class="phase4">
+                    <td class="task-name">Design Suspect Prediction Logic</td>
+                    <td class="assigned">Sai Prasad</td>
+                    <td class="progress"><span class="progress-badge p60">60%</span></td>
+                    <td class="dates">Dec 12</td>
+                    <td class="dates">Dec 19</td>
+                    <td class="bar-cell" colspan="3"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                        <div class="bar bar-fill" style="left:0;width:60%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="10"></td>
+                </tr>
+                <tr class="phase4">
+                    <td class="task-name">Design Analytics & Reporting Module</td>
+                    <td class="assigned">Jainam Jain</td>
+                    <td class="progress"><span class="progress-badge p50">50%</span></td>
+                    <td class="dates">Dec 14</td>
+                    <td class="dates">Dec 21</td>
+                    <td class="bar-cell" colspan="3"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                        <div class="bar bar-fill" style="left:0;width:50%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="10"></td>
+                </tr>
+
+                <!-- Phase 5: Integration -->
+                <tr class="phase-row">
+                    <td colspan="19">▎ Integration & Review</td>
+                </tr>
+                <tr class="phase5">
+                    <td class="task-name">Integrate All Design Components</td>
+                    <td class="assigned">All Team Members</td>
+                    <td class="progress"><span class="progress-badge p0">0%</span></td>
+                    <td class="dates">Jan 23</td>
+                    <td class="dates">Feb 6</td>
+                    <td class="bar-cell" colspan="9"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                    </td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="3"></td>
+                </tr>
+                <tr class="phase5">
+                    <td class="task-name">Internal Review & Corrections</td>
+                    <td class="assigned">All Team Members</td>
+                    <td class="progress"><span class="progress-badge p0">0%</span></td>
+                    <td class="dates">Feb 6</td>
+                    <td class="dates">Feb 13</td>
+                    <td class="bar-cell" colspan="11"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                    </td>
+                    <td class="bar-cell" colspan="2"></td>
+                </tr>
+
+                <!-- Phase 6: Documentation -->
+                <tr class="phase-row">
+                    <td colspan="19">▎ Documentation & Finalization</td>
+                </tr>
+                <tr class="phase6">
+                    <td class="task-name">Prepare Final Report</td>
+                    <td class="assigned">All Team Members</td>
+                    <td class="progress"><span class="progress-badge p0">0%</span></td>
+                    <td class="dates">Feb 13</td>
+                    <td class="dates">Feb 20</td>
+                    <td class="bar-cell" colspan="12"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                    </td>
+                    <td class="bar-cell"></td>
+                </tr>
+                <tr class="phase6">
+                    <td class="task-name">Prepare Presentation Slides</td>
+                    <td class="assigned">All Team Members</td>
+                    <td class="progress"><span class="progress-badge p0">0%</span></td>
+                    <td class="dates">Feb 13</td>
+                    <td class="dates">Feb 20</td>
+                    <td class="bar-cell" colspan="12"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                    </td>
+                    <td class="bar-cell"></td>
+                </tr>
+                <tr class="phase6">
+                    <td class="task-name">Final Review & Submission</td>
+                    <td class="assigned">All Team Members</td>
+                    <td class="progress"><span class="progress-badge p0">0%</span></td>
+                    <td class="dates">Feb 20</td>
+                    <td class="dates">Feb 27</td>
+                    <td class="bar-cell" colspan="13"></td>
+                    <td class="bar-cell">
+                        <div class="bar bar-bg" style="left:0;width:100%"></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="legend">
+        <div class="legend-item">
+            <div class="legend-color" style="background:linear-gradient(90deg,#06d6a0,#1b9aaa)"></div>Initial Phase
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:linear-gradient(90deg,#ff006e,#e63988)"></div>Requirement
+            Analysis
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:linear-gradient(90deg,#fb5607,#ff8800)"></div>System Design
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:linear-gradient(90deg,#8338ec,#b56bff)"></div>Module Design
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:linear-gradient(90deg,#ffbe0b,#f4a100)"></div>Integration &
+            Review
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:linear-gradient(90deg,#3a86ff,#5e60ce)"></div>Documentation
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:#dce6f5"></div>Remaining
+        </div>
+    </div>
+
+    <p class="print-note">CrimTrack © 2025-2026 | Project Start: Nov 20, 2025 | Generated for Journal Documentation</p>
+
+</body>
+
+</html>

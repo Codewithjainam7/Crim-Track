@@ -1,0 +1,58 @@
+# CrimTrack: Project Gantt Chart & Timeline Details
+
+Based on the official Gantt chart provided by the project team, here is the structured data and a brief analysis outlining the project's milestones, assignments, and current progress.
+
+## 📅 Project Schedule Details
+**Project Start Date:** November 20, 2025
+
+| Phase / Task Name | Assigned To | Progress | Start Date | End Date |
+| :--- | :--- | :--- | :--- | :--- |
+| **Initial Phase** | | | | |
+| Define Project Scope | All Team Members | 100% | Nov 20, 2025 | Nov 27, 2025 |
+| Form Team & Assign Modules | All Team Members | 100% | Nov 27, 2025 | Dec 4, 2025 |
+| Finalize Problem Statement | All Team Members | 50% | Dec 4, 2025 | Dec 11, 2025 |
+| **System Design** | | | | |
+| Design ER Diagram | Jagrat Mogaveera | 50% | Dec 5, 2025 | Dec 12, 2025 |
+| Design DFD Level 0 & 1 | Leena Talukder | 60% | Dec 13, 2025 | Dec 20, 2025 |
+| Design Use Case Diagram | Nuria Acevedo | 50% | Dec 18, 2025 | Dec 25, 2025 |
+| Design System Architecture | Jainam Jain | 25% | Dec 18, 2025 | Dec 25, 2025 |
+| Design Class Diagram | Sai Prasad | 25% | Dec 26, 2025 | Jan 2, 2026 |
+| **Module Design Phase** | | | | |
+| Design Security Module | Faiz Choudhary | 25% | Dec 7, 2025 | Dec 14, 2025 |
+| Design Suspect Prediction Logic | Sai Prasad | 60% | Dec 12, 2025 | Dec 19, 2025 |
+| Design Criminal Record Module | Jagrat Mogaveera | 25% | Dec 14, 2025 | Dec 21, 2025 |
+| Design Analytics & Reporting Module | Jainam Jain | 50% | Dec 14, 2025 | Dec 21, 2025 |
+| Design Case Management Module | Leena Talukder | 50% | Dec 22, 2025 | Dec 29, 2025 |
+| **Requirement Analysis** | | | | |
+| Gather Functional Requirements | Gokce Aslan | 50% | Jan 7, 2026 | Jan 14, 2026 |
+| Gather Non-Functional Requirements| Hayden Cook | 50% | Jan 9, 2026 | Jan 16, 2026 |
+| Prepare SRS Draft | Jens Martensson | 0% | Jan 16, 2026 | Jan 23, 2026 |
+| Review & Finalize SRS | Nuria, Olivia | 0% | Jan 16, 2026 | Jan 23, 2026 |
+| **Integration & Review** | | | | |
+| Integrate All Design Components | All Team Members | 0% | TBD | TBD |
+| Internal Review & Corrections | All Team Members | 0% | TBD | TBD |
+| **Documentation & Finalization** | | | | |
+| Prepare Final Report | All Team Members | 0% | TBD | TBD |
+| Prepare Presentation Slides | All Team Members | 0% | TBD | TBD |
+| Final Review & Submission | All Team Members | 0% | TBD | TBD |
+
+---
+
+## 📈 Timeline Analysis for Documentation
+
+*You can include this analysis section below your Gantt Chart image or table in your Google Document to provide context to the schedule.*
+
+**1. Initial Scope & Team Formation (Late Nov - Early Dec 2025)**
+The project officially kicked off on November 20, 2025. The initial two weeks focused heavily on collaborative foundational work, successfully completing the project scope definition and module assignments (both at 100% completion). The finalization of the problem statement is currently halfway done, setting a strong collaborative starting point.
+
+**2. Overlapping System and Module Design (Dec 2025)**
+A significant parallel execution strategy strategy is evident throughout December 2025. Rather than waiting for full high-level system designs to conclude, the team proactively began Module Design.
+*   **System Architecture (Jainam Jain)** and core diagrams (DFD, Use Case) are progressing alongside individual module designs.
+*   Critical project features such as the **Suspect Prediction Logic (Sai Prasad)** and **Analytics & Reporting (Jainam Jain)** are tracking well at 60% and 50% completion respectively.
+*   This concurrent engineering approach ensures that individual component logic and the overarching architectural framework are tightly aligned from the start.
+
+**3. Requirement Analysis & SRS Formulation (Jan 2026)**
+The timeline shows a targeted approach to formal Requirements Analysis shifting into January 2026. Activities such as gathering Functional and Non-Functional requirements are tracking at 50%, which will subsequently feed into drafting and finalizing the definitive Software Requirements Specification (SRS) document by the end of January.
+
+**4. Forward Outlook: Integration & Finalization**
+Once the Module Designs and SRS are fully approved, the project will transition into the intensive Integration & Review phase. This phase will require full team participation to merge the independent modules (Security, Criminal Records, Case Management, Predictions, Analytics). Following successful integration, the concluding steps will focus heavily on finalizing project documentation, final reports, and system preparation for final review.
